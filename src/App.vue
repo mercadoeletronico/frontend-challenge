@@ -1,127 +1,556 @@
 <script setup>
+import {
+  UserRound,
+  Mail,
+  Phone,
+  Info,
+  IdCard,
+  MapPinCheckInside,
+  Eye,
+  ChevronUp,
+} from "lucide-vue-next";
+import { computed, onMounted } from 'vue'
+import { useOrders } from '@/composables/useOrders'
+
+const {
+  order,
+  loading,
+  error,
+  fetchOrder,
+  headerInfo,
+  supplierInfo,
+  addressesInfos
+} = useOrders();
+
+onMounted(() => {
+  fetchOrder(1)
+})
 </script>
 
 <template>
-  <div class="details">
-    <header class="details__forehead">
-      <div class="details__forehead__badge">
-        <div class="badge__status">Pre-Order</div>
-        <div class="badge__number">4510001114</div>
-        <div class="badge__id">#ME11223344</div>
-      </div>
-
-      <div class="details__forehead__user-info">
-        <h2 class="user-info__title">MTP West Buyer</h2>
-
-        <div class="user-info__name">
-          <img
-            src=""
-            alt="" />
-          <span> Jacksonville Group (Jason Burn) </span>
+  <div v-if="order" class="details">
+    <header v-if="headerInfo" class="details__header">
+      <div class="details__badge">
+        <div class="details__badge-status">Pre-Order</div>
+        <div v-if="headerInfo.number" class="details__badge-number">
+          {{ headerInfo.number }}
         </div>
-
-        <div class="user-info__email">
-          <img
-            src=""
-            alt="" />
-          <span> jacksonvillegroup@me.com </span>
-        </div>
-
-        <div class="user-info__phone">
-          <img
-            src=""
-            alt="" />
-          <span> 903-575-3050 </span>
-        </div>
-
-        <div class="user-info__home-phone">
-          <img
-            src=""
-            alt="" />
-          <span> 999-575-3050 </span>
+        <div v-if="headerInfo.serial" class="details__badge-id">
+          #ME{{ headerInfo.serial }}
         </div>
       </div>
 
-      <div class="details__forehead__order-info">
-        <div class="order-info__price">USD 2000</div>
+      <div class="details__info">
+        <h2 v-if="headerInfo.buyer" class="details__info-title">
+          {{ headerInfo.buyer }}
+        </h2>
 
-        <div class="order-info__status">Need to confirm</div>
+        <div v-if="headerInfo.contact" class="details__info-wrapper">
+          <div v-if="headerInfo.contact.name" class="details__info-item">
+            <UserRound size="16" aria-hidden="true" />
+            <div class="details__info-label">
+              {{ headerInfo.contact.name }}
+            </div>
+          </div>
 
-        <div class="order-info__creation-date">
+          <div class="details__info-break">
+            <div v-if="headerInfo.contact.email" class="details__info-item">
+              <Mail size="16" aria-hidden="true" />
+              <div class="details__info-label">
+                {{ headerInfo.contact.email }}
+              </div>
+            </div>
+
+            <div v-if="headerInfo.contact.phone" class="details__info-item">
+              <Phone size="16" aria-hidden="true" />
+              <div class="details__info-label">
+                {{ headerInfo.contact.phone }}
+              </div>
+            </div>
+
+            <div v-if="headerInfo.contact.fax" class="details__info-item">
+              <img src="./assets/icons/icon-fax.svg" aria-hidden="true">
+              <div class="details__info-label">
+                {{ headerInfo.contact.fax }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="details__order">
+        <div v-if="headerInfo.price" class="details__order-price">
+          USD {{ headerInfo.price }}
+        </div>
+
+        <div 
+          v-if="headerInfo.status" 
+          class="details__order-status details__order-status--need-confirm"
+        >
+          {{ headerInfo.status }}
+        </div>
+
+        <div class="details__order-created">
           <span>Created at 2020-04-16 at 15:32:55</span>
-          <img
-            src=""
-            alt="" />
+          <Info
+            size="14"
+            aria-hidden="true" />
         </div>
       </div>
     </header>
 
-    <section class="details__supplier-wrapper">
-      <h2 class="supplier__title">Supplier</h2>
+    <section v-if="supplierInfo" class="details__supplier details__card">
+      <h2 class="details__card-title">Supplier</h2>
+      <p class="details__card-subtitle">
+        <span class="details__card-location">
+          {{ supplierInfo.name }}
+        </span>
+        <span v-if="supplierInfo.code" class="details__card-id">
+          #{{ supplierInfo.code }}
+        </span>
+      </p>
 
-      <div class="supplier__company-name-code">
-        <div class="supplier__company-name">Motion Industries INC</div>
+      <div class="details__card-info">
+        <div class="details__card-info-column">
+          <div 
+            v-if="supplierInfo?.document?.type && supplierInfo?.document?.value" 
+            class="details__card-info-item"
+          >
+            <IdCard size="16" aria-hidden="true" />
+            <div class="details__card-info-label">
+              {{ supplierInfo.document.type }}:
+              {{ supplierInfo.document.value }}
+            </div>
+          </div>
 
-        <div class="supplier__company-code">#101908</div>
+          <div v-if="supplierInfo?.address" class="details__card-info-item">
+            <MapPinCheckInside size="16" aria-hidden="true" />
+            <div class="details__card-info-label">
+              {{ supplierInfo?.address }}
+            </div>
+          </div>
+
+          <div v-if="supplierInfo?.contact?.name" class="details__card-info-item">
+            <UserRound size="16" aria-hidden="true" />
+            <div class="details__card-info-label">
+              {{ supplierInfo?.contact?.name }}
+            </div>
+          </div>
+        </div>
+
+        <div class="details__card-info-column">
+          <div v-if="supplierInfo?.contact?.email" class="details__card-info-item">
+            <Mail size="16" aria-hidden="true" />
+            <div class="details__card-info-label">
+              {{ supplierInfo?.contact?.email }}
+            </div>
+          </div>
+          <div v-if="supplierInfo?.contact?.phone" class="details__card-info-item">
+            <Phone size="16" aria-hidden="true" />
+            <div class="details__card-info-label">
+              {{ supplierInfo?.contact?.phone }}
+            </div>
+          </div>
+          <div v-if="supplierInfo?.contact?.fax" class="details__card-info-item">
+            <img src="./assets/icons/icon-fax.svg" aria-hidden="true">
+            <div class="details__card-info-label">
+              {{ supplierInfo?.contact?.fax }}
+            </div>
+          </div>
+          <div v-if="supplierInfo?.readAt" class="details__card-info-item">
+            <Eye size="16" aria-hidden="true" />
+            <div class="details__card-info-label">
+              {{ supplierInfo?.readAt }}
+            </div>
+          </div>
+        </div>
       </div>
-
-      <dl class="supplier__info">
-        <dt>
-          <img
-            src=""
-            alt="" />
-          CNPJ:
-        </dt>
-        <dd>00.823.053/0001-02</dd>
-
-        <dt>
-          <img
-            src=""
-            alt="" />
-          Adress:
-        </dt>
-        <dd>
-          O Box 1477 - Birmingham AL - 35201-4666 - United States of America
-        </dd>
-
-        <dt>
-          <img
-            src=""
-            alt="" />
-          Name:
-        </dt>
-        <dd>Jack Jeff Ripple Applejack</dd>
-
-        <dt>
-          <img
-            src=""
-            alt="" />
-        </dt>
-        <dd>jack_jeff_applejack@motion.com</dd>
-
-        <dt>
-          <img
-            src=""
-            alt="" />
-        </dt>
-        <dd>800-296-5522</dd>
-
-        <dt>
-          <img
-            src=""
-            alt="" />
-        </dt>
-        <dd>800-296-5522</dd>
-
-        <dt>
-          <img
-            src=""
-            alt="" />
-        </dt>
-        <dd>2020-05-23T12:45:20.39</dd>
-      </dl>
     </section>
+
+    <details class="details__addresses" open>
+      <summary class="details__addresses-button">
+        <div class="details__addresses-arrow">
+          <ChevronUp size="16" />
+        </div>
+        <h2 class="details__addresses-title">Addresses</h2>
+      </summary>
+
+      <div class="details__wrapper">
+        <section v-if="addressesInfos[0]" class="details__card">
+          <h2 class="details__card-title">
+            {{ addressesInfos[0]?.label }}
+          </h2>
+          <p class="details__card-subtitle">
+            <span v-if="addressesInfos[0]?.name" class="details__card-name">
+              {{ addressesInfos[0]?.name }}
+            </span>
+            <span v-if="addressesInfos[0]?.code" class="details__card-id">
+              #{{ addressesInfos[0]?.code }}
+            </span>
+          </p>
+
+          <div class="details__card-info">
+            <div class="details__card-info-column">
+              <div class="details__card-info-item">
+                <MapPinCheckInside size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  {{ addressesInfos[0].address }}
+                </div>
+              </div>
+              <div class="details__card-info-item">
+                <UserRound size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  {{ addressesInfos[0].contact?.name }}
+                </div>
+              </div>
+            </div>
+            <div class="details__card-info-column">
+              <div class="details__card-info-item">
+                <Mail size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  {{ addressesInfos[0].contact?.email }}
+                </div>
+              </div>
+              <div class="details__card-info-item">
+                <Phone size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  {{ addressesInfos[0].contact?.phone }}
+                </div>
+              </div>
+              <div class="details__card-info-item">
+                <img src="./assets/icons/icon-fax.svg" aria-hidden="true">
+                <div class="details__card-info-label">
+                  {{ addressesInfos[0].contact?.fax }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section v-if="addressesInfos[1]" class="details__card details__card-bill-to">
+          <h2 class="details__card-title">
+            {{ addressesInfos[1]?.label }}
+          </h2>
+          <p class="details__card-subtitle">
+            <span class="details__card-name">
+              {{ addressesInfos[1]?.name }}
+            </span>
+            <span v-if="addressesInfos[1]?.code" class="details__card-id">
+              #{{ addressesInfos[1]?.code }}
+            </span>
+          </p>
+
+          <div class="details__card-info">
+            <div v-if="addressesInfos[1].address" class="details__card-info-item">
+              <MapPinCheckInside size="16" aria-hidden="true" />
+              <div class="details__card-info-label">
+                {{ addressesInfos[1].address }}
+              </div>
+            </div>
+            <div v-if="addressesInfos[1].contact?.name" class="details__card-info-item">
+              <UserRound size="16" aria-hidden="true" />
+              <div class="details__card-info-label">
+                {{ addressesInfos[1].contact?.name }}
+              </div>
+            </div>
+            <div v-if="addressesInfos[1].contact?.email" class="details__card-info-item">
+              <Mail size="16" aria-hidden="true" />
+              <div class="details__card-info-label">
+                {{ addressesInfos[1].contact?.email }}
+              </div>
+            </div>
+            <div v-if="addressesInfos[1].contact?.phone" class="details__card-info-item">
+              <Phone size="16" aria-hidden="true" />
+              <div class="details__card-info-label">
+                {{ addressesInfos[1].contact?.phone }}
+              </div>
+            </div>
+            <div v-if="addressesInfos[1].contact?.fax" class="details__card-info-item">
+              <img src="./assets/icons/icon-fax.svg" aria-hidden="true">
+              <div class="details__card-info-label">
+                {{ addressesInfos[1].contact?.fax }}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section v-if="addressesInfos[2]" class="details__card">
+          <h2 class="details__card-title">
+            {{ addressesInfos[2]?.label }}
+          </h2>
+          <p class="details__card-subtitle">
+            <span class="details__card-name">
+              {{ addressesInfos[2]?.name }}
+            </span>
+            <span v-if="addressesInfos[2]?.code" class="details__card-id">
+              #{{ addressesInfos[2]?.code }}
+            </span>
+          </p>
+
+          <div class="details__card-info">
+            <div class="details__card-info-column">
+              <div class="details__card-info-item">
+                <IdCard size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  CNPJ: 00.000.000/0000-00
+                </div>
+              </div>
+              <div v-if="addressesInfos[2]?.address" class="details__card-info-item">
+                <MapPinCheckInside size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  {{ addressesInfos[2]?.address }}
+                </div>
+              </div>
+              <div v-if="addressesInfos[2].contact?.name" class="details__card-info-item">
+                <UserRound size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  {{ addressesInfos[2].contact?.name }}
+                </div>
+              </div>
+            </div>
+            <div class="details__card-info-column">
+              <div v-if="addressesInfos[2].contact?.email" class="details__card-info-item">
+                <Mail size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  {{ addressesInfos[2].contact?.email }}
+                </div>
+              </div>
+              <div v-if="addressesInfos[2].contact?.phone" class="details__card-info-item">
+                <Phone size="16" aria-hidden="true" />
+                <div class="details__card-info-label">
+                  {{ addressesInfos[2].contact?.phone }}
+                </div>
+              </div>
+              <div v-if="addressesInfos[2].contact?.fax" class="details__card-info-item">
+                <img src="./assets/icons/icon-fax.svg" aria-hidden="true">
+                <div class="details__card-info-label">
+                  {{ addressesInfos[2].contact?.fax }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </details>
   </div>
 </template>
 
-<style scoped></style>
+<style lang="scss" scoped>
+.details {
+  padding: 24px;
+
+  &__header {
+    display: flex;
+    width: 100%;
+    margin-bottom: 32px;
+  }
+  &__badge {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom-right-radius: 8px;
+    border-top-right-radius: 8px;
+    max-width: 200px;
+    width: 100%;
+    background-color: $primary-500;
+    color: $white;
+    padding: 20px 16px;
+    margin-right: 24px;
+
+    &-status {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+    &-number {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 32px;
+    }
+    &-id {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+    }
+  }
+  &__info {
+    max-width: 70%;
+    width: 100%;
+
+    &-title {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 800;
+      color: $gray-700;
+      margin-bottom: 12px;
+    }
+    &-wrapper {
+      display: flex;
+      gap: 4px;
+      flex-direction: column;
+    }
+    &-break {
+      display: flex;
+      gap: 16px;
+    }
+    &-item {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      font-size: 12px;
+      line-height: 16px;
+      color: $gray-500;
+    }
+  }
+  &__order {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 4px;
+    min-width: 203px;
+    max-width: 24%;
+    width: 100%;
+
+    &-price {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 28px;
+      color: $gray-500;
+    }
+    &-status {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 28px;
+
+      &--need-confirm {
+        color: $green-500;
+      }
+    }
+    &-created {
+      font-size: 12px;
+      line-height: 16px;
+      color: $gray-700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+  &__supplier {
+    margin-bottom: 32px;
+  }
+  &__addresses {
+    &[open] &-arrow {
+      transform: rotate(0deg);
+    }
+
+    &-button {
+      display: flex;
+      gap: 8px;
+      cursor: pointer;
+      width: fit-content;
+      margin-bottom: 16px;
+    }
+    &-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background-color: $primary-50;
+      color: $primary-500;
+      border-radius: 50%;
+      transition: 300ms all ease-in-out;
+      transform: rotate(180deg);
+
+      svg {
+        margin-bottom: 1px;
+      }
+    }
+    &-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: $gray-700;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+  }
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 16px;
+  }
+  &__card {
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0px 3px 8px -1px rgba(0, 0, 0, 0.15);
+    -webkit-box-shadow: 0px 3px 8px -1px rgba(0, 0, 0, 0.15);
+    -moz-box-shadow: 0px 3px 8px -1px rgba(0, 0, 0, 0.15);
+
+    &-bill-to {
+      .details__card-info {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+    &-title {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: $gray-500;
+      margin-bottom: 4px;
+    }
+    &-subtitle {
+      margin-bottom: 16px;
+    }
+    &-location {
+      font-size: 14px;
+      font-weight: 600;
+      color: $gray-700;
+    }
+    &-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: $gray-700;
+    }
+    &-id {
+      background-color: $primary-50;
+      border-radius: 8px;
+      padding: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      color: $primary-500;
+      margin-left: 4px;
+    }
+
+    &-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 8px;
+
+      &-column {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      &-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: $gray-500;
+      }
+      &-label {
+        display: flex;
+        align-items: center;
+        font-size: 12px;
+        line-height: 16px;
+      }
+    }
+  }
+}
+</style>
