@@ -24,9 +24,16 @@ export function useOrders() {
     }
   }
 
+  const formatDate = (createdAtString) => {
+    if(!createdAtString) return ''
+
+    return `Created at ${createdAtString.slice(0, 10)} at ${createdAtString.slice(11, 19)}`
+  }
+
   const headerInfo = computed(() => order.value?.header)
   const supplierInfo = computed(() => order.value?.supplier)
   const addressesInfos = computed(() => order.value?.addresses)
+  const createdAtMessage = computed(() => formatDate(order.value?.header?.createdAt))
 
   return {
     order,
@@ -37,6 +44,7 @@ export function useOrders() {
 
     headerInfo,
     supplierInfo,
-    addressesInfos
+    addressesInfos,
+    createdAtMessage
   }
 }
