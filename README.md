@@ -1,16 +1,24 @@
 # Front-end Challenge
 
 ## 📋 Sobre o Projeto
-Uma página de detalhes de processo construída com Vue.js, consumindo dados de uma API externa.
+Uma página de detalhes de processo construída com Vue.js, consumindo dados de uma API externa. O projeto permite visualizar informações detalhadas de pedidos, incluindo status, dados do comprador, fornecedor e endereços relacionados.
 
 ## 🛠️ Tecnologias Utilizadas
 
-- Vue.js 3
+- Vue.js 3 (Composition API)
 - Vue Router (gerenciamento de rotas)
 - Sass/SCSS (estilização)
 - Vite (build tool)
 - Axios (requisições HTTP)
-- ESLint & Prettier (formatação de código)
+- Vitest (testes unitários)
+
+## 🎯 Funcionalidades
+
+- Visualização de detalhes do pedido
+- Loading state durante carregamento
+- Tratamento de erros
+- Layout responsivo
+- Testes unitários
 
 ## 🚀 Como Executar o Projeto
 
@@ -51,5 +59,36 @@ npm run build
 yarn build
 ```
 
-### 📱 Acesse o Projeto
+6. Para rodar os testes
+```bash
+npm test
+# ou
+yarn test
+```
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── assets/        # Arquivos estáticos (imagens, estilos)
+├── components/    # Componentes reutilizáveis
+├── composables/   # Composables do Vue
+├── pages/         # Páginas da aplicação
+└── router/        # Configuração de rotas
+```
+
+## 🧪 Testes
+
+O projeto utiliza Vitest para testes unitários. Os testes cobrem:
+- Componentes Vue
+- Composables
+- Lógica de negócio
+
+## 📱 Acesse o Projeto
 O projeto está disponível em: [Inserir URL do deploy]
+
+## 👨‍💻 Autor
+
+Feito por Mateus Lopes. Entre em contato!
+
+[![LinkedIn](https://img.shields.io/badge/-Mateus_Lopes-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/mateus--lopes/)](https://www.linkedin.com/in/mateus--lopes/)
