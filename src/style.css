@@ -3,3 +3,7 @@
   margin: 0;
   padding: 0;
 }
+svg {
+  min-width: 16px;
+  min-height: 16px;
+}
