@@ -5,19 +5,11 @@ export function useOrders() {
   const loading = ref(false)
   const error = ref(null)
   
-  const getApiUrl = () => {
-    if (import.meta.env.DEV) {
-      return '/api'
-    }
-    return 'https://api.mercadoe.space'
-  }
-  
   const fetchOrder = async (orderId) => {
     try {
       loading.value = true
       
-      const apiUrl = getApiUrl()
-      const response = await fetch(`${apiUrl}/orders/${orderId}`)
+      const response = await fetch(`/api/orders/${orderId}`)
   
       if (!response.ok) {
         throw new Error(`Erro: ${response.status}: ${response.statusText}`)
