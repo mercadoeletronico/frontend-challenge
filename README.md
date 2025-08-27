@@ -75,6 +75,10 @@ src/
 ├── composables/   # Composables do Vue
 ├── pages/         # Páginas da aplicação
 └── router/        # Configuração de rotas
+
+api/
+└── orders/        # Endpoints relacionados a pedidos
+    └── [id].js    # Endpoint para detalhes de um pedido específico
 ```
 
 ## 🧪 Testes
