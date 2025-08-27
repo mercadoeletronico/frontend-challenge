@@ -85,10 +85,10 @@ O projeto utiliza Vitest para testes unitários. Os testes cobrem:
 - Lógica de negócio
 
 ## 📱 Acesse o Projeto
-O projeto está disponível em: [Inserir URL do deploy]
+O projeto está disponível em: https://frontend-challenge-mateus-lopes.vercel.app/
 
 ## 👨‍💻 Autor
 
-Feito por Mateus Lopes. Entre em contato!
+Feito por Mateus Lopes :)
 
 [![LinkedIn](https://img.shields.io/badge/-Mateus_Lopes-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/mateus--lopes/)](https://www.linkedin.com/in/mateus--lopes/)
