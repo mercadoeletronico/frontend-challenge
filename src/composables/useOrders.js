@@ -5,11 +5,19 @@ export function useOrders() {
   const loading = ref(false)
   const error = ref(null)
   
+  const getApiUrl = () => {
+    if (import.meta.env.DEV) {
+      return '/api'
+    }
+    return 'https://api.mercadoe.space'
+  }
+  
   const fetchOrder = async (orderId) => {
     try {
       loading.value = true
-  
-      const response = await fetch(`/api/orders/${orderId}`)
+      
+      const apiUrl = getApiUrl()
+      const response = await fetch(`${apiUrl}/orders/${orderId}`)
   
       if (!response.ok) {
         throw new Error(`Erro: ${response.status}: ${response.statusText}`)
@@ -18,7 +26,7 @@ export function useOrders() {
       order.value = await response.json()
     } catch (err) {
       error.value = err.message
-      console.error(`Erro ao busca pedido ${orderId}:`, err)
+      console.error(`Erro ao buscar pedido ${orderId}:`, err)
     } finally {
       loading.value = false
     }
